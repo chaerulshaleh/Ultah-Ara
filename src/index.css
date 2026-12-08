@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #fff0f6;
+    color: #4A3B43;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: clip;
+  }
+
+  /* Custom Romantic Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #fff0f6;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #faa2c1;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #f06595;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(250, 162, 193, 0.72);
+  box-shadow: 0 0 36px -8px rgba(214, 51, 108, 0.3), 0 12px 32px -10px rgba(214, 51, 108, 0.2), 0 4px 12px -2px rgba(190, 30, 90, 0.1);
+  transform: translateZ(0);
+}
+
+.glass-card-dark {
+  background: rgba(45, 20, 30, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.4);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(250, 162, 193, 0.8);
+}
+
+/* Deep Rose Glow Utilities */
+.glow-rose {
+  box-shadow: 0 0 24px rgba(214, 51, 108, 0.42), 0 8px 20px -6px rgba(190, 30, 90, 0.26);
+}
+
+.glow-rose-soft {
+  box-shadow: 0 0 16px rgba(214, 51, 108, 0.24);
+}
+
+/* GPU-friendly glow pulse via subtle scale/opacity or light shadow */
+@keyframes roseGlowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(214, 51, 108, 0.36), 0 6px 16px -4px rgba(190, 30, 90, 0.22);
+  }
+
+  50% {
+    box-shadow: 0 0 28px rgba(219, 58, 166, 0.56), 0 8px 22px -4px rgba(214, 51, 108, 0.34);
+  }
+}
+
+.glow-rose-pulse {
+  animation: roseGlowPulse 3s infinite ease-in-out;
+}
+
+.text-rose-glow {
+  text-shadow: 0 0 14px rgba(214, 51, 108, 0.42);
+}
+
+/* Candle Flame & Glow Animation (100% GPU-Composited transform & opacity) */
+@keyframes flameFlicker {
+  0%,
+  100% {
+    transform: scale3d(1, 1, 1) rotate(-1deg);
+    opacity: 0.94;
+  }
+
+  25% {
+    transform: scale3d(1.06, 0.96, 1) rotate(1.5deg);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale3d(0.96, 1.05, 1) rotate(-1.8deg);
+    opacity: 0.9;
+  }
+
+  75% {
+    transform: scale3d(1.03, 0.98, 1) rotate(1deg);
+    opacity: 0.98;
+  }
+}
+
+.candle-flame {
+  animation: flameFlicker 1.8s infinite ease-in-out;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 7px rgba(255, 175, 50, 0.85));
+}
+
+/* Smoke rising when candle is blown */
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(0.5);
+  }
+
+  20% {
+    opacity: 0.75;
+    transform: translate3d(0, -4px, 0) scale(0.8);
+  }
+
+  60% {
+    opacity: 0.45;
+    transform: translate3d(4px, -22px, 0) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-5px, -44px, 0) scale(1.7);
+  }
+}
+
+.smoke-puff {
+  animation: smokeRise 1.25s forwards cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+/* Ambient Heart Floating Animation (GPU-composited CSS keyframes) */
+@keyframes floatHeartUp {
+  0% {
+    transform: translate3d(0, 108vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: var(--heart-opacity, 0.25);
+  }
+
+  50% {
+    transform: translate3d(var(--heart-drift, 18px), 45vh, 0) rotate(var(--heart-rot, 18deg));
+    opacity: var(--heart-opacity, 0.25);
+  }
+
+  88% {
+    opacity: var(--heart-opacity, 0.25);
+  }
+
+  100% {
+    transform: translate3d(0, -14vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.floating-heart {
+  animation: floatHeartUp var(--heart-dur, 15s) linear infinite;
+  animation-delay: var(--heart-delay, 0s);
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(4deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5s infinite ease-in-out;
+}
+
+/* Text Shimmer Effect */
+@keyframes textGlow {
+
+  0%,
+  100% {
+    text-shadow: 0 0 12px rgba(214, 51, 108, 0.45);
+  }
+
+  50% {
+    text-shadow: 0 0 22px rgba(219, 58, 166, 0.65);
+  }
+}
+
+.text-romantic-glow {
+  animation: textGlow 3s infinite ease-in-out;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Sembunyikan scrollbar carousel (tetap bisa digeser) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
